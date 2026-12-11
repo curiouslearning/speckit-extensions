@@ -10,8 +10,9 @@ This repo is **public**. Anyone can read it and install from it without a GitHub
 members with write access can change it. Don't put secrets, internal URLs, Jira project details, customer or
 partner data, or personal machine details in it.
 
-Claude plugins (skills, agents, commands and hooks) live in a separate private repo,
-`curiouslearning/claude-plugins`, which is connected to Claude as the organization's plugin marketplace.
+Claude plugins (skills, agents, commands and hooks) live in a separate repo,
+[curiouslearning/claude-plugins](https://github.com/curiouslearning/claude-plugins). See
+[Related repo](#related-repo).
 
 ## Repository layout
 
@@ -142,6 +143,18 @@ extension is released on its own:
 | Name | What it does | Owner |
 | --- | --- | --- |
 | (none yet) | | |
+
+## Related repo
+
+[curiouslearning/claude-plugins](https://github.com/curiouslearning/claude-plugins) is Curious Learning's Claude
+plugin marketplace: shared skills, agents, slash commands and hooks for Claude and Claude Code. It's connected to
+Claude under Organization settings, so members add its plugins from inside Claude without a GitHub account. The repo
+itself is private, because Claude's organization marketplace only syncs from private or internal repos, so the link
+opens only for people with access.
+
+The two repos are separate because Spec Kit reads this catalog without signing in, which needs a public repo.
+Templates that a project copies in, such as the Spec Kit constitution, ship in that repo's `cl-scaffold` plugin, not
+here.
 
 ## Questions
 
