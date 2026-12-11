@@ -1,0 +1,52 @@
+schema_version: "1.0"
+
+extension:
+  id: issuelinks
+  name: "Issue Links"
+  version: "1.1.0"
+  description: "Link user stories to GitHub issues in both directions, and hand unbuilt stories to other developers as self-contained issues"
+  author: Curious Learning
+  repository: https://github.com/curiouslearning/speckit-extensions
+  license: MIT
+
+requires:
+  speckit_version: ">=0.12.17"
+  tools:
+    - name: git
+      required: true
+      description: "Reads the origin remote to find the GitHub repository"
+    - name: gh
+      required: true
+      description: "GitHub CLI, signed in (gh auth login). Reads issues, and assigns and unassigns them; storiestoissues also creates them"
+      install_url: "https://cli.github.com/"
+
+provides:
+  commands:
+    - name: speckit.issuelinks.claim
+      file: commands/speckit.issuelinks.claim.md
+      description: "Claim GitHub issues for the developer before working on them, asking before taking one from someone else"
+    - name: speckit.issuelinks.record
+      file: commands/speckit.issuelinks.record.md
+      description: "Record which GitHub issues each user story relates to, in spec.md and tasks.md"
+    - name: speckit.issuelinks.storiestoissues
+      file: commands/speckit.issuelinks.storiestoissues.md
+      description: "Create one self-contained GitHub issue per unbuilt user story"
+
+hooks:
+  before_specify:
+    command: speckit.issuelinks.claim
+    optional: false
+    description: "Claim the issues being specified, asking before taking one from someone else"
+  after_specify:
+    command: speckit.issuelinks.record
+    optional: false
+    description: "Record which GitHub issues each user story relates to"
+  after_tasks:
+    command: speckit.issuelinks.record
+    optional: false
+    description: "Copy each story's issue links from spec.md into tasks.md"
+
+tags:
+  - "github"
+  - "issues"
+  - "traceability"

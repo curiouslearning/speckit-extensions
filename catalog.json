@@ -2,5 +2,42 @@
   "schema_version": "1.0",
   "updated_at": "2026-12-11T00:00:00Z",
   "catalog_url": "https://raw.githubusercontent.com/curiouslearning/speckit-extensions/main/catalog.json",
-  "extensions": {}
+  "extensions": {
+    "issuelinks": {
+      "name": "Issue Links",
+      "id": "issuelinks",
+      "description": "Link user stories to GitHub issues in both directions, and hand unbuilt stories to other developers as self-contained issues",
+      "author": "Curious Learning",
+      "version": "1.1.0",
+      "download_url": "https://github.com/curiouslearning/speckit-extensions/releases/download/issuelinks-v1.1.0/issuelinks.zip",
+      "repository": "https://github.com/curiouslearning/speckit-extensions",
+      "homepage": "https://github.com/curiouslearning/speckit-extensions/tree/main/extensions/issuelinks",
+      "documentation": "https://github.com/curiouslearning/speckit-extensions/blob/main/extensions/issuelinks/README.md",
+      "license": "MIT",
+      "category": "integration",
+      "effect": "read-write",
+      "requires": {
+        "speckit_version": ">=0.12.17",
+        "tools": [
+          {
+            "name": "git",
+            "required": true
+          },
+          {
+            "name": "gh",
+            "required": true
+          }
+        ]
+      },
+      "provides": {
+        "commands": 3,
+        "hooks": 3
+      },
+      "tags": [
+        "github",
+        "issues",
+        "traceability"
+      ]
+    }
+  }
 }
