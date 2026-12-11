@@ -1,0 +1,60 @@
+# Releases one Spec Kit extension when a tag named <extension-name>-v<version> is pushed,
+# for example my-extension-v1.0.0.
+#
+# It zips extensions/<extension-name>/ with extension.yml at the top of the zip,
+# and attaches the zip to a GitHub release for the tag. The catalog entry's download_url
+# should point at:
+#   https://github.com/<owner>/<repo>/releases/download/<tag>/<extension-name>.zip
+name: Release Spec Kit extension
+
+on:
+  push:
+    tags:
+      - "*-v[0-9]*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Work out the extension and version from the tag
+        id: tag
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          name="${tag%-v*}"
+          version="${tag##*-v}"
+          dir="extensions/${name}"
+          if [ ! -f "${dir}/extension.yml" ]; then
+            echo "::error::No ${dir}/extension.yml for tag ${tag}"
+            exit 1
+          fi
+          declared="$(yq -r '.extension.version' "${dir}/extension.yml")"
+          if [ "${declared}" != "${version}" ]; then
+            echo "::error::Tag says ${version} but ${dir}/extension.yml says ${declared}"
+            exit 1
+          fi
+          echo "name=${name}" >> "$GITHUB_OUTPUT"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "dir=${dir}" >> "$GITHUB_OUTPUT"
+
+      - name: Zip the extension
+        id: zip
+        run: |
+          mkdir -p dist
+          zip_path="$PWD/dist/${{ steps.tag.outputs.name }}.zip"
+          (cd "${{ steps.tag.outputs.dir }}" && zip -r -X "${zip_path}" . -x '.gitkeep')
+          echo "sha256=$(sha256sum "${zip_path}" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "dist/${{ steps.tag.outputs.name }}.zip" \
+            --title "${{ steps.tag.outputs.name }} ${{ steps.tag.outputs.version }}" \
+            --notes "Spec Kit extension \`${{ steps.tag.outputs.name }}\` version ${{ steps.tag.outputs.version }}.
+
+          sha256: \`${{ steps.zip.outputs.sha256 }}\`"
