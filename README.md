@@ -142,7 +142,7 @@ extension is released on its own:
 
 | Name | What it does | Owner |
 | --- | --- | --- |
-| (none yet) | | |
+| [issuelinks](extensions/issuelinks/) | Links user stories to GitHub issues in both directions, claims issues before work starts, and turns unbuilt stories into self-contained issues | David Sturman |
 
 ## Related repo
 
