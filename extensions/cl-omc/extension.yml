@@ -1,0 +1,35 @@
+schema_version: "1.0"
+
+extension:
+  id: cl-omc
+  name: "Curious Learning OMC handoff"
+  version: "0.1.0"
+  description: "Makes tasks.md safe to hand to parallel agents and writes the handoff file an implementer such as OMC builds from"
+  author: Curious Learning
+  repository: https://github.com/curiouslearning/speckit-extensions
+  license: MIT
+
+requires:
+  speckit_version: ">=1.5.0"
+  tools:
+    - name: git
+      required: true
+      description: "Reads the repository tree and shows the diff of tasks.md"
+
+provides:
+  commands:
+    - name: speckit.cl-omc.prepare
+      file: commands/speckit.cl-omc.prepare.md
+      description: "Fix [P] markers and dependencies in tasks.md against the real codebase, and write handoff.md"
+
+hooks:
+  after_analyze:
+    command: speckit.cl-omc.prepare
+    optional: true
+    prompt: "Prepare tasks.md and the handoff file for the implementer?"
+    description: "Make tasks.md safe for parallel agents and write the handoff file"
+
+tags:
+  - "handoff"
+  - "parallel"
+  - "omc"

@@ -1,0 +1,59 @@
+schema_version: "1.0"
+
+extension:
+  id: cl-sdad
+  name: "Curious Learning SDAD"
+  version: "0.1.0"
+  description: "Keeps every Spec Kit feature tied to the SDAD master specs in docs/specs/: readiness check, requirement tracing, master spec impact, and test mapping"
+  author: Curious Learning
+  repository: https://github.com/curiouslearning/speckit-extensions
+  license: MIT
+
+requires:
+  speckit_version: ">=1.5.0"
+  tools:
+    - name: git
+      required: true
+      description: "Reads the current branch and commits the feature's updates to docs/specs/"
+
+provides:
+  commands:
+    - name: speckit.cl-sdad.check
+      file: commands/speckit.cl-sdad.check.md
+      description: "Check that the repository is up to spec before a feature starts"
+    - name: speckit.cl-sdad.trace
+      file: commands/speckit.cl-sdad.trace.md
+      description: "Check every story cites a PRD requirement ID, and update docs/specs/ once clarify is done"
+    - name: speckit.cl-sdad.impact
+      file: commands/speckit.cl-sdad.impact.md
+      description: "Fill or check the plan's Master spec impact table"
+    - name: speckit.cl-sdad.test-map
+      file: commands/speckit.cl-sdad.test-map.md
+      description: "Check every acceptance criterion and requirement ID has a task that carries its test, and draft the TESTSPEC rows"
+
+hooks:
+  before_specify:
+    command: speckit.cl-sdad.check
+    optional: false
+    description: "Stop a feature from starting in a repository that is not up to spec"
+  after_specify:
+    command: speckit.cl-sdad.trace
+    optional: false
+    description: "Check requirement IDs and the status of the master spec sections the feature touches"
+  after_clarify:
+    command: speckit.cl-sdad.trace
+    optional: false
+    description: "Update docs/specs/ on the feature branch now that the spec has settled"
+  after_plan:
+    command: speckit.cl-sdad.impact
+    optional: false
+    description: "Fill or check the Master spec impact table"
+  after_tasks:
+    command: speckit.cl-sdad.test-map
+    optional: false
+    description: "Check test coverage of criteria and requirement IDs, and draft TESTSPEC rows"
+
+tags:
+  - "sdad"
+  - "traceability"
+  - "governance"
