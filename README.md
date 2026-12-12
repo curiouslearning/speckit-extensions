@@ -1,8 +1,9 @@
 # Curious Learning Spec Kit extensions
 
-This repo holds Curious Learning's shared [Spec Kit](https://github.com/github/spec-kit) extensions, and a catalog
-you can add to any Spec Kit project. Extensions add commands and hooks to a project, installed with the `specify`
-CLI.
+This repo holds Curious Learning's shared [Spec Kit](https://github.com/github/spec-kit) extensions, presets and
+bundles, and the catalogs you can add to any Spec Kit project. Extensions add commands and hooks, presets change
+how Spec Kit's own templates are written, and a bundle installs a tested set of both. All are installed with the
+`specify` CLI.
 
 Everything here is optional. Nothing reaches your project until you install it.
 
@@ -24,8 +25,19 @@ speckit-extensions/
 │       ├── extension.yml             # manifest: id, version, commands, hooks
 │       ├── commands/
 │       └── README.md                 # user guide and changelog
+├── presets/
+│   ├── catalog.json                  # the list of presets
+│   └── <preset-name>/
+│       ├── preset.yml                # manifest: id, version, template contributions
+│       ├── templates/
+│       └── README.md
+├── bundles/
+│   ├── catalog.json                  # the list of bundles
+│   └── <bundle-name>/
+│       ├── bundle.yml                # manifest: the components it installs, with pinned versions
+│       └── README.md
 ├── .github/workflows/
-│   └── release-extension.yml         # zips one extension and attaches it to a GitHub release
+│   └── release-extension.yml         # releases one extension, preset or bundle from a version tag
 └── README.md                         # this file
 ```
 
@@ -80,6 +92,28 @@ for the full options.
 To update an extension, run the same `add` command with `--force`. To remove it, run
 `specify extension remove <extension-id>`.
 
+### Presets and bundles
+
+Presets and bundles have their own catalogs, kept apart from the extension catalog. Register the ones you need
+in the project:
+
+```
+specify preset catalog add https://raw.githubusercontent.com/curiouslearning/speckit-extensions/main/presets/catalog.json --name curiouslearning --install-allowed
+specify bundle catalog add https://raw.githubusercontent.com/curiouslearning/speckit-extensions/main/bundles/catalog.json --id curiouslearning --policy install-allowed
+```
+
+These write `.specify/preset-catalogs.yml` and `.specify/bundle-catalogs.yml`, alongside
+`.specify/extension-catalogs.yml`. Then:
+
+```
+specify preset add <preset-name>
+specify preset resolve spec-template      # shows which preset supplies each layer of a template
+specify bundle install <bundle-name>
+```
+
+A bundle catalog doesn't add component catalogs: a bundle's README lists every catalog it needs. To try a
+preset from a local checkout, use `specify preset add --dev /path/to/speckit-extensions/presets/<preset-name>`.
+
 ## Adding an extension
 
 ### Before you start
@@ -127,9 +161,17 @@ extension is released on its own:
 
 1. Bump `version` in `extension.yml` and update the catalog entry's `version` and `download_url` to match.
 2. After the pull request is merged, push a tag named `<extension-name>-v<version>`, such as `my-extension-v1.0.0`.
+   A preset's tag is `preset-<preset-name>-v<version>` and a bundle's is `bundle-<bundle-name>-v<version>`, because
+   a preset and an extension can share an id (`cl-sdad` is both). So don't name an extension `preset-*` or
+   `bundle-*`.
 3. The release workflow checks that the tag's version matches `extension.yml`, zips that extension's folder, and
    attaches the zip to a GitHub release for the tag. The release notes include the zip's sha256, which you can add
    to the catalog entry as `sha256`.
+
+Presets are released the same way, from `preset.yml`, with their entry in `presets/catalog.json`. A bundle is only
+a manifest: its entry in `bundles/catalog.json` points at `bundle.yml` as it stood at the tag
+(`https://raw.githubusercontent.com/curiouslearning/speckit-extensions/<tag>/bundles/<bundle-name>/bundle.yml`).
+Release a bundle only after every component it pins has been released.
 
 ## Versions and changes
 
@@ -143,6 +185,20 @@ extension is released on its own:
 | Name | What it does | Owner |
 | --- | --- | --- |
 | [issuelinks](extensions/issuelinks/) | Links user stories to GitHub issues in both directions, claims issues before work starts, and turns unbuilt stories into self-contained issues | David Sturman |
+| [cl-sdad](extensions/cl-sdad/) | Keeps every feature tied to the SDAD master specs in `docs/specs/`: readiness check, requirement tracing, master spec impact and test mapping | David Sturman |
+| [cl-omc](extensions/cl-omc/) | Makes `tasks.md` safe for parallel agents and writes the handoff file an implementer such as OMC builds from | David Sturman |
+
+## Presets
+
+| Name | What it does | Owner |
+| --- | --- | --- |
+| [cl-sdad](presets/cl-sdad/) | Adds traceability, master spec impact and task rules to Spec Kit's templates, and ships the Curious Learning constitution | David Sturman |
+
+## Bundles
+
+| Name | What it installs | Owner |
+| --- | --- | --- |
+| [cl-cycle](bundles/cl-cycle/) | The `cl-sdad` preset, the `cl-sdad` and `cl-omc` extensions, and Spec Kit's `git` extension, at tested versions | David Sturman |
 
 ## Related repo
 
@@ -153,8 +209,8 @@ itself is private, because Claude's organization marketplace only syncs from pri
 opens only for people with access.
 
 The two repos are separate because Spec Kit reads this catalog without signing in, which needs a public repo.
-Templates that a project copies in, such as the Spec Kit constitution, ship in that repo's `cl-scaffold` plugin, not
-here.
+The Spec Kit constitution template ships here, in the `cl-sdad` preset. Other files a project copies in, such as
+`REVIEW.md` and the security guidance, ship in that repo's `cl-scaffold` plugin.
 
 ## Questions
 

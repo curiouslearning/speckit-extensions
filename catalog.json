@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-11T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z",
   "catalog_url": "https://raw.githubusercontent.com/curiouslearning/speckit-extensions/main/catalog.json",
   "extensions": {
     "issuelinks": {
@@ -37,6 +37,70 @@
         "github",
         "issues",
         "traceability"
+      ]
+    },
+    "cl-sdad": {
+      "name": "Curious Learning SDAD",
+      "id": "cl-sdad",
+      "description": "Keeps every Spec Kit feature tied to the SDAD master specs in docs/specs/: readiness check, requirement tracing, master spec impact, and test mapping",
+      "author": "Curious Learning",
+      "version": "0.1.0",
+      "download_url": "https://github.com/curiouslearning/speckit-extensions/releases/download/cl-sdad-v0.1.0/cl-sdad.zip",
+      "repository": "https://github.com/curiouslearning/speckit-extensions",
+      "homepage": "https://github.com/curiouslearning/speckit-extensions/tree/main/extensions/cl-sdad",
+      "documentation": "https://github.com/curiouslearning/speckit-extensions/blob/main/extensions/cl-sdad/README.md",
+      "license": "MIT",
+      "category": "process",
+      "effect": "read-write",
+      "requires": {
+        "speckit_version": ">=1.5.0",
+        "tools": [
+          {
+            "name": "git",
+            "required": true
+          }
+        ]
+      },
+      "provides": {
+        "commands": 4,
+        "hooks": 5
+      },
+      "tags": [
+        "sdad",
+        "traceability",
+        "governance"
+      ]
+    },
+    "cl-omc": {
+      "name": "Curious Learning OMC handoff",
+      "id": "cl-omc",
+      "description": "Makes tasks.md safe to hand to parallel agents and writes the handoff file an implementer such as OMC builds from",
+      "author": "Curious Learning",
+      "version": "0.1.0",
+      "download_url": "https://github.com/curiouslearning/speckit-extensions/releases/download/cl-omc-v0.1.0/cl-omc.zip",
+      "repository": "https://github.com/curiouslearning/speckit-extensions",
+      "homepage": "https://github.com/curiouslearning/speckit-extensions/tree/main/extensions/cl-omc",
+      "documentation": "https://github.com/curiouslearning/speckit-extensions/blob/main/extensions/cl-omc/README.md",
+      "license": "MIT",
+      "category": "process",
+      "effect": "read-write",
+      "requires": {
+        "speckit_version": ">=1.5.0",
+        "tools": [
+          {
+            "name": "git",
+            "required": true
+          }
+        ]
+      },
+      "provides": {
+        "commands": 1,
+        "hooks": 1
+      },
+      "tags": [
+        "handoff",
+        "parallel",
+        "omc"
       ]
     }
   }

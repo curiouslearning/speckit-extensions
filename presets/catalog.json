@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-12T00:00:00Z",
+  "catalog_url": "https://raw.githubusercontent.com/curiouslearning/speckit-extensions/main/presets/catalog.json",
+  "presets": {
+    "cl-sdad": {
+      "name": "Curious Learning SDAD",
+      "id": "cl-sdad",
+      "version": "0.1.0",
+      "description": "Ties Spec Kit's spec, plan and tasks templates to the SDAD master specs in docs/specs/, and ships the Curious Learning constitution",
+      "author": "Curious Learning",
+      "download_url": "https://github.com/curiouslearning/speckit-extensions/releases/download/preset-cl-sdad-v0.1.0/cl-sdad.zip",
+      "repository": "https://github.com/curiouslearning/speckit-extensions",
+      "homepage": "https://github.com/curiouslearning/speckit-extensions/tree/main/presets/cl-sdad",
+      "documentation": "https://github.com/curiouslearning/speckit-extensions/blob/main/presets/cl-sdad/README.md",
+      "license": "MIT",
+      "requires": {
+        "speckit_version": ">=1.5.0"
+      },
+      "provides": {
+        "commands": 0,
+        "templates": 4
+      },
+      "tags": [
+        "sdad",
+        "traceability",
+        "governance",
+        "curious-learning"
+      ]
+    }
+  }
+}
