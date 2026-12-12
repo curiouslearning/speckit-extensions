@@ -1,11 +1,21 @@
-# Releases one Spec Kit extension when a tag named <extension-name>-v<version> is pushed,
-# for example my-extension-v1.0.0.
+# Releases one Spec Kit component when a version tag is pushed.
 #
-# It zips extensions/<extension-name>/ with extension.yml at the top of the zip,
-# and attaches the zip to a GitHub release for the tag. The catalog entry's download_url
-# should point at:
-#   https://github.com/<owner>/<repo>/releases/download/<tag>/<extension-name>.zip
-name: Release Spec Kit extension
+#   Extension:  <extension-name>-v<version>         e.g. issuelinks-v1.1.0
+#   Preset:     preset-<preset-name>-v<version>     e.g. preset-cl-sdad-v0.1.0
+#   Bundle:     bundle-<bundle-name>-v<version>     e.g. bundle-cl-cycle-v0.1.0
+#
+# The prefixes keep the tags apart when a preset and an extension share an id (cl-sdad is both), so no
+# extension may be named preset-* or bundle-*.
+#
+# Extensions and presets: zips the component's folder with its manifest (extension.yml or preset.yml) at
+# the top of the zip, and attaches <name>.zip to a GitHub release for the tag. The catalog entry's
+# download_url should point at:
+#   https://github.com/<owner>/<repo>/releases/download/<tag>/<name>.zip
+#
+# Bundles: a bundle is only a manifest, so the release attaches bundle.yml itself. The bundle catalog's
+# download_url points at the manifest as it stood at the tag:
+#   https://raw.githubusercontent.com/<owner>/<repo>/<tag>/bundles/<name>/bundle.yml
+name: Release Spec Kit component
 
 on:
   push:
@@ -21,40 +31,60 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Work out the extension and version from the tag
+      - name: Work out the component and version from the tag
         id: tag
         run: |
           tag="${GITHUB_REF_NAME}"
-          name="${tag%-v*}"
           version="${tag##*-v}"
-          dir="extensions/${name}"
-          if [ ! -f "${dir}/extension.yml" ]; then
-            echo "::error::No ${dir}/extension.yml for tag ${tag}"
+          rest="${tag%-v*}"
+          case "${rest}" in
+            preset-*)
+              kind="preset"; name="${rest#preset-}"
+              dir="presets/${name}"; manifest="${dir}/preset.yml"; key=".preset.version" ;;
+            bundle-*)
+              kind="bundle"; name="${rest#bundle-}"
+              dir="bundles/${name}"; manifest="${dir}/bundle.yml"; key=".bundle.version" ;;
+            *)
+              kind="extension"; name="${rest}"
+              dir="extensions/${name}"; manifest="${dir}/extension.yml"; key=".extension.version" ;;
+          esac
+          if [ ! -f "${manifest}" ]; then
+            echo "::error::No ${manifest} for tag ${tag}"
             exit 1
           fi
-          declared="$(yq -r '.extension.version' "${dir}/extension.yml")"
+          declared="$(yq -r "${key}" "${manifest}")"
           if [ "${declared}" != "${version}" ]; then
-            echo "::error::Tag says ${version} but ${dir}/extension.yml says ${declared}"
+            echo "::error::Tag says ${version} but ${manifest} says ${declared}"
             exit 1
           fi
-          echo "name=${name}" >> "$GITHUB_OUTPUT"
-          echo "version=${version}" >> "$GITHUB_OUTPUT"
-          echo "dir=${dir}" >> "$GITHUB_OUTPUT"
+          {
+            echo "kind=${kind}"
+            echo "name=${name}"
+            echo "version=${version}"
+            echo "dir=${dir}"
+            echo "manifest=${manifest}"
+          } >> "$GITHUB_OUTPUT"
 
-      - name: Zip the extension
-        id: zip
+      - name: Package the component
+        id: pkg
         run: |
           mkdir -p dist
-          zip_path="$PWD/dist/${{ steps.tag.outputs.name }}.zip"
-          (cd "${{ steps.tag.outputs.dir }}" && zip -r -X "${zip_path}" . -x '.gitkeep')
-          echo "sha256=$(sha256sum "${zip_path}" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          if [ "${{ steps.tag.outputs.kind }}" = "bundle" ]; then
+            asset="$PWD/dist/bundle.yml"
+            cp "${{ steps.tag.outputs.manifest }}" "${asset}"
+          else
+            asset="$PWD/dist/${{ steps.tag.outputs.name }}.zip"
+            (cd "${{ steps.tag.outputs.dir }}" && zip -r -X "${asset}" . -x '.gitkeep')
+          fi
+          echo "asset=${asset}" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum "${asset}" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - name: Create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" "dist/${{ steps.tag.outputs.name }}.zip" \
-            --title "${{ steps.tag.outputs.name }} ${{ steps.tag.outputs.version }}" \
-            --notes "Spec Kit extension \`${{ steps.tag.outputs.name }}\` version ${{ steps.tag.outputs.version }}.
+          gh release create "${GITHUB_REF_NAME}" "${{ steps.pkg.outputs.asset }}" \
+            --title "${{ steps.tag.outputs.kind }} ${{ steps.tag.outputs.name }} ${{ steps.tag.outputs.version }}" \
+            --notes "Spec Kit ${{ steps.tag.outputs.kind }} \`${{ steps.tag.outputs.name }}\` version ${{ steps.tag.outputs.version }}.
 
-          sha256: \`${{ steps.zip.outputs.sha256 }}\`"
+          sha256: \`${{ steps.pkg.outputs.sha256 }}\`"

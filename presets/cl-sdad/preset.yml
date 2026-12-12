@@ -1,0 +1,45 @@
+schema_version: "1.0"
+
+preset:
+  id: "cl-sdad"
+  name: "Curious Learning SDAD"
+  version: "0.1.0"
+  description: "Ties Spec Kit's spec, plan and tasks templates to the SDAD master specs in docs/specs/, and ships the Curious Learning constitution"
+  author: "Curious Learning"
+  repository: "https://github.com/curiouslearning/speckit-extensions"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=1.5.0"
+
+provides:
+  templates:
+    - type: "template"
+      name: "spec-template"
+      file: "templates/spec-addendum.md"
+      description: "Traceability to PRD requirement IDs, required tests, and the master spec sections the feature touches"
+      strategy: "append"
+
+    - type: "template"
+      name: "plan-template"
+      file: "templates/plan-addendum.md"
+      description: "Master spec impact table, artifact lifecycle, personal data touched, and the full-suite test decision"
+      strategy: "append"
+
+    - type: "template"
+      name: "tasks-template"
+      file: "templates/tasks-addendum.md"
+      description: "Task rules for parallel agents: one test-carrying commit per task, dependencies, mandatory final phase"
+      strategy: "append"
+
+    - type: "template"
+      name: "constitution-template"
+      file: "templates/constitution-template.md"
+      description: "The Curious Learning constitution, with the SDAD, Spec Kit and OMC dev cycle"
+      strategy: "replace"
+
+tags:
+  - "sdad"
+  - "traceability"
+  - "governance"
+  - "curious-learning"

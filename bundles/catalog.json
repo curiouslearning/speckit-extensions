@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-12T00:00:00Z",
+  "catalog_url": "https://raw.githubusercontent.com/curiouslearning/speckit-extensions/main/bundles/catalog.json",
+  "bundles": {
+    "cl-cycle": {
+      "id": "cl-cycle",
+      "name": "Curious Learning dev cycle",
+      "version": "0.1.0",
+      "role": "developer",
+      "description": "The Spec Kit side of the Curious Learning dev cycle: the cl-sdad preset, the cl-sdad and cl-omc extensions, and Spec Kit's git extension, at tested versions.",
+      "author": "Curious Learning",
+      "license": "MIT",
+      "download_url": "https://raw.githubusercontent.com/curiouslearning/speckit-extensions/bundle-cl-cycle-v0.1.0/bundles/cl-cycle/bundle.yml",
+      "repository": "https://github.com/curiouslearning/speckit-extensions",
+      "requires": {
+        "speckit_version": ">=1.5.0"
+      },
+      "provides": {
+        "extensions": 3,
+        "presets": 1,
+        "steps": 0,
+        "workflows": 0
+      },
+      "tags": ["sdad", "governance", "handoff", "curious-learning"]
+    }
+  }
+}
