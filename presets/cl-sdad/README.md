@@ -24,7 +24,7 @@ The template is the constitution from `curiouslearning/claude`, with the dev cyc
 - `docs/specs/` is the source of truth for behaviour, and a feature's `spec.md` governs only its own change.
 - OMC implements through `/cl-omc:implement`; `/speckit-implement` is never run.
 - Each task carries its test in one commit. Sync runs once, after review, with at most three review rounds.
-- Test scope: related tests during task and feature work; the full end-to-end suite only for a major change or on request.
+- Test scope: related tests during task and feature work; the full end-to-end suite only for a major change or on request. Spec-only changes on merged code run no tests.
 - Agents may push feature branches, open draft PRs and deploy to dev. Only a human merges, pushes to a protected branch or deploys beyond dev.
 - New placeholders: `[E2E_CMD]`, `[DEV_DEPLOY_CMD]`, `[PROTECTED_BRANCHES]`.
 

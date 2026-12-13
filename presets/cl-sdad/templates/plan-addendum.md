@@ -33,7 +33,7 @@
 ## Full regression suite *(mandatory, Curious Learning)*
 
 During task and feature work, only the tests related to the change run. The full end-to-end suite runs
-before a major change merges, or when the developer asks.
+before a major change merges, or when the developer asks. A change with no code or infrastructure change runs no tests.
 
 A change is **major** when it crosses a kind limit or a size limit.
 
