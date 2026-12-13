@@ -185,7 +185,7 @@ Lint, typecheck and the task's own tests pass at **every** task commit, not only
 
 **Test scope.** During task and feature work, only the tests related to the change run: a task's own tests at
 its commit, and the tests for the requirement IDs a feature cites at QA. `[VERIFY_CMD]` accepts a test
-selection. A change with no code or infrastructure change runs no tests: spec-only edits to `docs/specs/` made after the code they describe has merged. Review still checks them against the code. Infrastructure means CI and deploy config, container and infrastructure-as-code files, and dependency manifests; a change that touches any of these counts as code. The full end-to-end regression suite, `[E2E_CMD]`, is a separate command. It runs before a major
+selection. A change with no code or infrastructure change runs no code tests: spec-only edits to `docs/specs/` made after the code they describe has merged. Tests means code tests that run the product: unit, feature, integration, regression and end-to-end. Documentation checks (spec consistency, traceability, drift and wording) are not tests, and they still run. Review still checks the edits against the code. Infrastructure means CI and deploy config, container and infrastructure-as-code files, and dependency manifests; a change that touches any of these counts as code. The full end-to-end regression suite, `[E2E_CMD]`, is a separate command. It runs before a major
 change merges, or when the developer asks, and agents never start it on their own. A change is **major** when
 it crosses a kind limit (a new or changed requirement, a schema migration, a new dependency, personal data,
 sign-in or permissions, a public API) or a size limit (more than 5 source files, 150 changed lines, 1 spec
