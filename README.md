@@ -92,6 +92,10 @@ for the full options.
 To update an extension, run the same `add` command with `--force`. To remove it, run
 `specify extension remove <extension-id>`.
 
+A catalog fetch from `raw.githubusercontent.com` can fail with `HTTP Error 429: Too Many Requests`. This is
+GitHub limiting requests, not a problem with the catalog: waiting under a minute and running the same
+command again has worked.
+
 ### Presets and bundles
 
 Presets and bundles have their own catalogs, kept apart from the extension catalog. Register the ones you need

@@ -4,7 +4,7 @@ Installs the Spec Kit side of the Curious Learning dev cycle in one command, at 
 
 **Role:** developers working in a Curious Learning repository.
 
-> **First draft (0.1.0).** The manifest's structure is valid, but `specify bundle validate` can't resolve its components until the preset and extensions are released and listed in the catalogs. Until then, install the three components one by one with `--dev`.
+> **First draft (0.1.0).** `specify bundle install cl-cycle` installed every component by name from the catalogs in a fresh project, on Spec Kit 1.5.1.dev0. None of the components has yet been run through a real feature.
 
 ## What it installs
 

@@ -4,7 +4,7 @@ Keeps every Spec Kit feature tied to the SDAD master specs in `docs/specs/` (`PR
 
 It is one part of the Curious Learning dev cycle. It expects the [`cl-sdad` preset](../../presets/cl-sdad/), whose templates add the sections these commands read.
 
-> **First draft (0.1.0).** Installed against Spec Kit 1.5.1.dev0; the commands have not yet been run through a full feature. A required Spec Kit hook is an instruction to the agent, not an enforced stop: how reliably agents follow it is still to be tested.
+> **First draft (0.1.0).** Installed by name from the catalog, and through the [`cl-cycle` bundle](../../bundles/cl-cycle/), on Spec Kit 1.5.1.dev0; the commands have not yet been run through a real feature. A required Spec Kit hook is an instruction to the agent, not an enforced stop: how reliably agents follow it is still to be tested.
 
 ## What it adds
 
@@ -42,9 +42,11 @@ The values are `Approved`, `Baseline` (written from the code, not yet reviewed b
 ## Install
 
 ```
-specify extension add --dev /path/to/speckit-extensions/extensions/cl-sdad    # local
-specify extension add cl-sdad                                                  # from the catalog, once released
+specify extension add cl-sdad                                                 # from the catalog
+specify extension add --dev /path/to/speckit-extensions/extensions/cl-sdad    # from a local checkout
 ```
+
+To install by name, add the extension catalog to `.specify/extension-catalogs.yml` (see the [repo README](../../README.md)). To install it together with the preset and the other extension, use the [`cl-cycle` bundle](../../bundles/cl-cycle/).
 
 ## Changelog
 

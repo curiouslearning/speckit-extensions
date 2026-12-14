@@ -4,7 +4,7 @@ Makes `tasks.md` safe to hand to parallel agents, and writes the handoff file an
 
 In the Curious Learning dev cycle, Spec Kit plans and [OMC (oh-my-claudecode)](https://github.com/Yeachan-Heo/oh-my-claudecode) implements. `/speckit-implement` is never run. This extension is the last planning step: it prepares the handoff. The `cl-omc` Claude plugin in [curiouslearning/claude-plugins](https://github.com/curiouslearning/claude-plugins) then starts OMC with it (`/cl-omc:implement`). The handoff file is agent-neutral, so another implementer can use it too.
 
-> **First draft (0.1.0).** Installed against Spec Kit 1.5.1.dev0; not yet run through a full feature.
+> **First draft (0.1.0).** Installed by name from the catalog, and through the [`cl-cycle` bundle](../../bundles/cl-cycle/), on Spec Kit 1.5.1.dev0; not yet run through a real feature.
 
 ## What it adds
 
@@ -30,9 +30,11 @@ The handoff records the hash of `tasks.md`, not a time, so the implementer can t
 ## Install
 
 ```
-specify extension add --dev /path/to/speckit-extensions/extensions/cl-omc    # local
-specify extension add cl-omc                                                  # from the catalog, once released
+specify extension add cl-omc                                                 # from the catalog
+specify extension add --dev /path/to/speckit-extensions/extensions/cl-omc    # from a local checkout
 ```
+
+To install by name, add the extension catalog to `.specify/extension-catalogs.yml` (see the [repo README](../../README.md)). To install it together with the preset and the other extension, use the [`cl-cycle` bundle](../../bundles/cl-cycle/).
 
 ## Changelog
 
