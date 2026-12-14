@@ -4,7 +4,7 @@ Ties Spec Kit's own templates to the SDAD master specs in `docs/specs/` (`PRD.md
 
 It is one part of the Curious Learning dev cycle, in which SDAD is the foundation, Spec Kit plans, and OMC implements. The other parts are the [`cl-sdad`](../../extensions/cl-sdad/) and [`cl-omc`](../../extensions/cl-omc/) extensions here, and the `cl-scaffold`, `cl-sdad`, `cl-omc` and `cl-review` plugins in [curiouslearning/claude-plugins](https://github.com/curiouslearning/claude-plugins). The preset works with any agent Spec Kit supports.
 
-> **First draft (0.1.0).** Installed and resolved against Spec Kit 1.5.1.dev0. Not yet run through a full feature.
+> **First draft (0.1.0).** Installed by name from the catalog, and through the [`cl-cycle` bundle](../../bundles/cl-cycle/), on Spec Kit 1.5.1.dev0, and its templates resolved. Not yet run through a real feature.
 
 ## What it changes
 
@@ -33,11 +33,11 @@ The template is the constitution from `curiouslearning/claude`, with the dev cyc
 ## Install
 
 ```
-specify preset add --dev /path/to/speckit-extensions/presets/cl-sdad      # local
-specify preset add cl-sdad                                                 # from the catalog, once released
+specify preset add cl-sdad                                                 # from the catalog
+specify preset add --dev /path/to/speckit-extensions/presets/cl-sdad      # from a local checkout
 ```
 
-To install by name, add the preset catalog to `.specify/preset-catalogs.yml` (see the [repo README](../../README.md)).
+To install by name, add the preset catalog to `.specify/preset-catalogs.yml` (see the [repo README](../../README.md)). To install it together with both extensions, use the [`cl-cycle` bundle](../../bundles/cl-cycle/).
 
 Check what each template resolves to:
 
