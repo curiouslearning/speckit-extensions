@@ -114,6 +114,12 @@ between storage, contract and code.
   until green.
 - Coverage stays at or above [COVERAGE_THRESHOLD]% for lines, branches, functions and statements, enforced by
   `[COVERAGE_CMD]`. No skipped or focused tests are merged.
+- Groom the suite at the end of each feature, or when test runs get slow: look for redundant or outdated tests.
+  A check belongs in the end-to-end suite only when no cheaper test can make it. Every removed or merged test
+  leaves its check covered by another test, TESTSPEC rows are updated to match, and the PR description lists the
+  covering tests. The developer approves the list before anything changes.
+- A very slow test is first sped up. A speed-up keeps the test's assertions and goes through review like any
+  other change. If it can't be sped up, the developer decides whether to keep or drop it.
 
 **Rationale**: tests written from acceptance criteria keep spec, tests and code aligned and prove behaviour
 users rely on.
