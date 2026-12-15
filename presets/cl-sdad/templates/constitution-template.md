@@ -114,6 +114,12 @@ between storage, contract and code.
   until green.
 - Coverage stays at or above [COVERAGE_THRESHOLD]% for lines, branches, functions and statements, enforced by
   `[COVERAGE_CMD]`. No skipped or focused tests are merged.
+- Groom the suite at the end of each feature, or when test runs get slow: look for redundant or outdated tests.
+  A check belongs in the end-to-end suite only when no cheaper test can make it. Every removed or merged test
+  leaves its check covered by another test, TESTSPEC rows are updated to match, and the PR description lists the
+  covering tests. The developer approves the list before anything changes.
+- A very slow test is first sped up. A speed-up keeps the test's assertions and goes through review like any
+  other change. If it can't be sped up, the developer decides whether to keep or drop it.
 
 **Rationale**: tests written from acceptance criteria keep spec, tests and code aligned and prove behaviour
 users rely on.
@@ -191,8 +197,6 @@ it crosses a kind limit (a new or changed requirement, a schema migration, a new
 sign-in or permissions, a public API) or a size limit (more than 5 source files, 150 changed lines, 1 spec
 section, or 1 module or package). Kind limits are hard: the full suite must pass before merge. Past a size
 limit the full suite runs by default, and the developer can skip it with a one-line reason in the pull request.
-
-**Test grooming.** From time to time, review the suite for redundant or outdated tests, and keep each removed check covered by another test. **Slow tests:** first look for a way to speed them up; if there is none, the developer decides whether to keep or drop them.
 
 **Rationale**: a permanently releasable main branch makes delivery fast and safe.
 
